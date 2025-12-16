@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayang Catering Jogja - Layanan Katering Profesional Sejak 2007</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="45" height="45" viewBox="0 0 45 45" fill="none">
+                            <circle cx="22.5" cy="22.5" r="22.5" fill="url(#gradient1)"/>
+                            <path d="M22.5 8L28 16H17L22.5 8Z" fill="white"/>
+                            <rect x="13" y="17" width="19" height="14" rx="2" fill="white"/>
+                            <circle cx="18" cy="24" r="1.5" fill="#00CBA9"/>
+                            <circle cx="27" cy="24" r="1.5" fill="#00CBA9"/>
+                            <defs>
+                                <linearGradient id="gradient1" x1="0" y1="0" x2="45" y2="45">
+                                    <stop offset="0%" stop-color="#00CBA9"/>
+                                    <stop offset="100%" stop-color="#4ECDC4"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h2>Mayang Catering</h2>
+                        <span>Jogja - Sejak 2007</span>
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Beranda</a></li>
+                    <li><a href="#about" class="nav-link">Tentang</a></li>
+                    <li><a href="#services" class="nav-link">Layanan</a></li>
+                    <li><a href="#contact" class="nav-link">Kontak</a></li>
+                    <li><a href="/login" class="btn-login">Masuk</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="hero-shape shape-1"></div>
+            <div class="hero-shape shape-2"></div>
+            <div class="hero-shape shape-3"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">Terpercaya Sejak 2007</div>
+                <h1 class="hero-title">Solusi Katering Terpercaya untuk Setiap Momen Spesial Anda</h1>
+                <p class="hero-subtitle">Melayani berbagai kebutuhan konsumsi untuk acara keluarga, rapat, dan event spesial dengan cita rasa istimewa dan layanan profesional</p>
+                <div class="hero-buttons">
+                    <a href="/register" class="btn btn-primary">
+                        <span>Pesan Sekarang</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 3l7 7-7 7M3 10h14" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                    </a>
+                    <a href="#services" class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 3v14M3 10l7 7 7-7" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                        <span>Lihat Menu</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>17+</h3>
+                        <p>Tahun Pengalaman</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3>5000+</h3>
+                        <p>Pelanggan Puas</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>Menu Variatif</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Mengapa Memilih Kami</span>
+                <h2>Komitmen Kami untuk Kepuasan Anda</h2>
+                <p>Pengalaman lebih dari 17 tahun melayani masyarakat Yogyakarta dengan standar kualitas terbaik</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="card-icon">
+                        <svg width="35" height="35" viewBox="0 0 35 35" fill="white">
+                            <path d="M17.5 3l4 8 8 1-6 6 1.5 8-7.5-4-7.5 4 1.5-8-6-6 8-1 4-8z"/>
+                        </svg>
+                    </div>
+                    <h3>Berpengalaman</h3>
+                    <p>Telah melayani ribuan pelanggan sejak tahun 2007 dengan kepuasan maksimal dan reputasi terpercaya di Yogyakarta</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">
+                        <svg width="35" height="35" viewBox="0 0 35 35" fill="white">
+                            <circle cx="17.5" cy="17.5" r="12" stroke-width="2" stroke="currentColor" fill="none"/>
+                            <path d="M12 17.5l4 4 8-8" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <h3>Kualitas Terjamin</h3>
+                    <p>Menggunakan bahan baku segar dari supplier terpercaya dengan standar kebersihan dan hygiene tinggi</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">
+                        <svg width="35" height="35" viewBox="0 0 35 35" fill="white">
+                            <path d="M17.5 5v25M5 17.5h25" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="17.5" cy="17.5" r="13" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <h3>Pengiriman Tepat Waktu</h3>
+                    <p>Komitmen kami mengantarkan pesanan sesuai jadwal yang telah disepakati dengan sistem tracking order</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">
+                        <svg width="35" height="35" viewBox="0 0 35 35" fill="white">
+                            <rect x="7" y="7" width="21" height="21" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                            <path d="M7 14h21M14 7v21" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Harga Terjangkau</h3>
+                    <p>Menu variatif dengan harga yang kompetitif dan sesuai budget tanpa mengurangi kualitas rasa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Layanan Kami</span>
+                <h2>Paket Lengkap untuk Setiap Kebutuhan</h2>
+                <p>Berbagai pilihan paket catering yang dapat disesuaikan dengan acara dan budget Anda</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                            <rect width="60" height="60" rx="15" fill="#E0F2F1"/>
+                            <rect x="15" y="20" width="30" height="25" rx="3" fill="#00CBA9"/>
+                            <circle cx="30" cy="32" r="4" fill="white"/>
+                        </svg>
+                    </div>
+                    <h3>Paket Snack Box</h3>
+                    <p>Snack box untuk acara ringan mulai dari Rp 2.500 hingga Rp 10.000 dengan berbagai pilihan kue dan minuman</p>
+                    <div class="service-features">
+                        <span>Ekonomis</span>
+                        <span>Variatif</span>
+                        <span>Higienis</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                            <rect width="60" height="60" rx="15" fill="#FFF3E0"/>
+                            <circle cx="30" cy="30" r="15" fill="#FFB347"/>
+                            <circle cx="30" cy="30" r="8" fill="white"/>
+                        </svg>
+                    </div>
+                    <h3>Paket NasBox</h3>
+                    <p>Nasi box lengkap untuk rapat dan acara mulai Rp 8.000 - Rp 30.000 dengan berbagai pilihan lauk</p>
+                    <div class="service-features">
+                        <span>Porsi Pas</span>
+                        <span>Praktis</span>
+                        <span>Lengkap</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                            <rect width="60" height="60" rx="15" fill="#E3F2FD"/>
+                            <rect x="20" y="20" width="20" height="20" rx="2" fill="#4ECDC4"/>
+                            <path d="M25 30h10M30 25v10" stroke="white" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Paket NasBung</h3>
+                    <p>Nasi bungkus dengan berbagai pilihan lauk ayam, telur, dan ikan mulai Rp 7.000 - Rp 15.000</p>
+                    <div class="service-features">
+                        <span>Fresh Daily</span>
+                        <span>Custom Lauk</span>
+                        <span>Halal</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                            <rect width="60" height="60" rx="15" fill="#FCE4EC"/>
+                            <path d="M30 15l5 10h-10l5-10z" fill="#FF6B9D"/>
+                            <rect x="20" y="25" width="20" height="15" rx="2" fill="#FF6B9D"/>
+                        </svg>
+                    </div>
+                    <h3>Tumpeng & Tambahan</h3>
+                    <p>Nasi tumpeng untuk acara spesial mulai Rp 100.000 plus berbagai tambahan seperti nugget dan perkedel</p>
+                    <div class="service-features">
+                        <span>Tradisional</span>
+                        <span>Custom Size</span>
+                        <span>Cantik</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Hubungi Kami</span>
+                <h2>Siap Melayani Kebutuhan Katering Anda</h2>
+                <p>Tim kami siap membantu mewujudkan acara Anda dengan layanan terbaik</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <h4>Alamat</h4>
+                            <p>Jl. Pringgodani No.287, Demangan<br>Kec. Gondokusuman, Kota Yogyakarta</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <h4>Telepon & WhatsApp</h4>
+                            <p>085292930744<br>Chat tersedia 24/7</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/>
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <h4>Jam Operasional</h4>
+                            <p>Senin - Minggu<br>06.00 - 21.00 WIB</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                            </svg>
+                        </div>
+                        <div class="info-content">
+                            <h4>Instagram</h4>
+                            <p>@mayang_catering_jogja<br>Follow untuk update menu</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-cta">
+                    <div class="cta-icon">
+                        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                            <circle cx="40" cy="40" r="40" fill="white" opacity="0.2"/>
+                            <circle cx="40" cy="40" r="30" fill="white" opacity="0.3"/>
+                            <circle cx="40" cy="40" r="20" fill="white"/>
+                            <path d="M40 30v20M30 40h20" stroke="#00CBA9" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <h3>Siap Memesan?</h3>
+                    <p>Daftar sekarang dan dapatkan kemudahan pemesanan online dengan sistem yang mudah dan cepat</p>
+                    <a href="/register" class="btn btn-light btn-large">
+                        <span>Daftar Sekarang</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 3l7 7-7 7M3 10h14" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <svg width="45" height="45" viewBox="0 0 45 45" fill="none">
+                            <circle cx="22.5" cy="22.5" r="22.5" fill="url(#gradient2)"/>
+                            <path d="M22.5 8L28 16H17L22.5 8Z" fill="white"/>
+                            <rect x="13" y="17" width="19" height="14" rx="2" fill="white"/>
+                            <defs>
+                                <linearGradient id="gradient2" x1="0" y1="0" x2="45" y2="45">
+                                    <stop offset="0%" stop-color="#00CBA9"/>
+                                    <stop offset="100%" stop-color="#4ECDC4"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div>
+                            <h3>Mayang Catering Jogja</h3>
+                            <p>Melayani dengan sepenuh hati sejak 2007</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Mayang Catering Jogja. All rights reserved.</p>
+                    <p>Sistem Informasi Manajemen Katering</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+</body>
+</html>

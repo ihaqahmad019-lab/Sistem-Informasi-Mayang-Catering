@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Customer - Mayang Catering</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🍱 Mayang Catering</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="order">
+                    <span class="nav-icon">🛒</span>
+                    <span class="nav-text">Pesan Menu</span>
+                </a>
+                <a href="#" class="nav-item" data-page="history">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Riwayat Pesanan</span>
+                </a>
+                <a href="#" class="nav-item" data-page="profile">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">Profil</span>
+                </a>
+                <a href="/api/logout" class="nav-item">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 id="pageTitle">Pesan Menu</h1>
+                <div class="user-info">
+                    <span id="userName">Loading...</span>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- Halaman Pesan Menu -->
+                <div id="orderPage" class="page-content active">
+                    <div class="order-container">
+                        <div class="menu-section">
+                            <h2>Pilih Menu</h2>
+                            <div class="menu-filter">
+                                <button class="filter-btn active" data-category="all">Semua</button>
+                                <button class="filter-btn" data-category="Paket Snack Box">Snack Box</button>
+                                <button class="filter-btn" data-category="Paket NasBox">Nasi Box</button>
+                                <button class="filter-btn" data-category="Paket NasBung">Nasi Bungkus</button>
+                                <button class="filter-btn" data-category="Tumpeng">Tumpeng</button>
+                            </div>
+                            <div id="menuList" class="menu-grid"></div>
+                        </div>
+
+                        <div class="cart-section">
+                            <h2>Keranjang Pesanan</h2>
+                            <div id="cartItems" class="cart-items">
+                                <p class="empty-cart">Keranjang masih kosong</p>
+                            </div>
+                            <div class="cart-total">
+                                <div class="total-row">
+                                    <span>Total:</span>
+                                    <span id="cartTotal">Rp 0</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-block" id="checkoutBtn" disabled>Lanjutkan Pemesanan</button>
+                        </div>
+                    </div>
+
+                    <!-- Modal Checkout -->
+                    <div id="checkoutModal" class="modal">
+                        <div class="modal-content">
+                            <span class="close">&times;</span>
+                            <h2>Detail Pengiriman</h2>
+                            <form id="checkoutForm">
+                                <div class="form-group">
+                                    <label>Tanggal Pengiriman</label>
+                                    <input type="date" id="deliveryDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Waktu Pengiriman</label>
+                                    <input type="time" id="deliveryTime" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Alamat Pengiriman</label>
+                                    <textarea id="deliveryAddress" rows="3" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Metode Pembayaran</label>
+                                    <select id="paymentMethod">
+                                        <option value="transfer">Transfer Bank</option>
+                                        <option value="cash">Cash</option>
+                                        <option value="e-wallet">E-Wallet</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Catatan (Opsional)</label>
+                                    <textarea id="orderNotes" rows="2" placeholder="Contoh: Untuk acara rapat, tolong dikemas rapi"></textarea>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" id="cancelCheckout">Batal</button>
+                                    <button type="submit" class="btn btn-primary">Pesan Sekarang</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Halaman Riwayat -->
+                <div id="historyPage" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Riwayat Pesanan Anda</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>No. Pesanan</th>
+                                        <th>Tanggal Pesan</th>
+                                        <th>Tanggal Kirim</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orderHistory">
+                                    <tr>
+                                        <td colspan="5" class="text-center">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Halaman Profil dengan Edit -->
+                <div id="profilePage" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Profil Saya</h2>
+                            <button class="btn btn-primary" id="editProfileBtn">✏️ Edit Profil</button>
+                        </div>
+                        <div class="card-body">
+                            <!-- Mode Display -->
+                            <div id="profileDisplay" class="profile-info">
+                                <div class="info-group">
+                                    <label>Nama</label>
+                                    <p id="profileName">-</p>
+                                </div>
+                                <div class="info-group">
+                                    <label>Email</label>
+                                    <p id="profileEmail">-</p>
+                                </div>
+                                <div class="info-group">
+                                    <label>Telepon</label>
+                                    <p id="profilePhone">-</p>
+                                </div>
+                                <div class="info-group">
+                                    <label>Alamat</label>
+                                    <p id="profileAddress">-</p>
+                                </div>
+                            </div>
+
+                            <!-- Mode Edit -->
+                            <div id="profileEditForm" style="display: none;">
+                                <form id="saveProfileForm">
+                                    <div class="form-group">
+                                        <label>Nama Lengkap</label>
+                                        <input type="text" id="editName" required placeholder="Masukkan nama lengkap">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Nomor Telepon</label>
+                                        <input type="tel" id="editPhone" required placeholder="08xxxxxxxxxx">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Alamat</label>
+                                        <textarea id="editAddress" rows="3" placeholder="Alamat lengkap"></textarea>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" id="cancelEditProfile">Batal</button>
+                                        <button type="submit" class="btn btn-primary">💾 Simpan Perubahan</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/customer.js') }}"></script>
+</body>
+</html>

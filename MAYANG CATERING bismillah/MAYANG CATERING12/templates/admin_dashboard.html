@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Mayang Catering</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🍱 Admin Panel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="overview">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="orders">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-text">Kelola Pesanan</span>
+                </a>
+                <a href="#" class="nav-item" data-page="menu">
+                    <span class="nav-icon">🍽️</span>
+                    <span class="nav-text">Kelola Menu</span>
+                </a>
+                <a href="#" class="nav-item" data-page="ingredients">
+                    <span class="nav-icon">🥗</span>
+                    <span class="nav-text">Stok Bahan Baku</span>
+                </a>
+                <a href="#" class="nav-item" data-page="suppliers">
+                    <span class="nav-icon">🚚</span>
+                    <span class="nav-text">Kelola Supplier</span>
+                </a>
+                <a href="#" class="nav-item" data-page="purchase">
+                    <span class="nav-icon">🛒</span>
+                    <span class="nav-text">Pembelian Bahan</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Laporan</span>
+                </a>
+                <a href="/api/logout" class="nav-item">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="user-info">
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- Dashboard Overview -->
+                <div id="overviewPage" class="page-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📦</div>
+                            <div class="stat-info">
+                                <h3 id="todayOrders">0</h3>
+                                <p>Pesanan Hari Ini</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <h3 id="todayRevenue">Rp 0</h3>
+                                <p>Pendapatan Hari Ini</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏳</div>
+                            <div class="stat-info">
+                                <h3 id="pendingOrders">0</h3>
+                                <p>Pesanan Pending</p>
+                            </div>
+                        </div>
+                        <div class="stat-card alert">
+                            <div class="stat-icon">⚠️</div>
+                            <div class="stat-info">
+                                <h3 id="lowStock">0</h3>
+                                <p>Stok Menipis</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <h2>Pesanan Terbaru</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Customer</th>
+                                        <th>Tanggal Kirim</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrders">
+                                    <tr>
+                                        <td colspan="6" class="text-center">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kelola Pesanan -->
+                <div id="ordersPage" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Semua Pesanan</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Customer</th>
+                                        <th>Tanggal Kirim</th>
+                                        <th>Waktu</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allOrders">
+                                    <tr>
+                                        <td colspan="7" class="text-center">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kelola Menu -->
+                <div id="menuPage" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Manajemen Menu</h2>
+                            <button class="btn btn-primary" id="addMenuBtn">+ Tambah Menu</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nama Menu</th>
+                                        <th>Kategori</th>
+                                        <th>Harga</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="menuList">
+                                    <tr>
+                                        <td colspan="5" class="text-center">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stok Bahan Baku -->
+                <div id="ingredientsPage" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Stok Bahan Baku & Reorder Point</h2>
+                        </div>
+                        <div class="alert alert-info mb-3">
+                            <strong>ℹ️ Info:</strong> Sistem akan memberikan notifikasi ketika stok bahan baku mencapai reorder point. Forecast mingguan membantu Anda merencanakan pembelian.
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nama Bahan</th>
+                                        <th>Stok Saat Ini</th>
+                                        <th>Satuan</th>
+                                        <th>Reorder Point</th>
+                                        <th>Forecast Mingguan</th>
+                                        <th>Harga/Unit</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ingredientsList">
+                                    <tr>
+                                        <td colspan="7" class="text-center">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ganti section Kelola Supplier di admin_dashboard.html dengan ini -->
+
+<!-- Kelola Supplier -->
+<div id="suppliersPage" class="page-content">
+    <div class="card">
+        <div class="card-header">
+            <h2>Daftar Supplier</h2>
+            <button class="btn btn-primary" id="addSupplierBtn">+ Tambah Supplier</button>
+        </div>
+        <div class="alert alert-info" style="margin: 1.5rem;">
+            <strong>ℹ️ Info:</strong> Supplier yang mendaftar melalui halaman registrasi akan otomatis muncul di sini. 
+            Anda juga bisa menambahkan supplier secara manual.
+        </div>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nama Supplier</th>
+                        <th>Kontak Person</th>
+                        <th>Telepon</th>
+                        <th>Email</th>
+                        <th>Alamat</th>
+                        <th>Terdaftar</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="suppliersList">
+                    <tr>
+                        <td colspan="7" class="text-center">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Supplier -->
+<div id="supplierModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="supplierModalTitle">Tambah Supplier</h2>
+        <form id="supplierForm">
+            <input type="hidden" id="supplierId">
+            
+            <div class="form-group">
+                <label>Nama Supplier <span style="color: red;">*</span></label>
+                <input type="text" id="supplierName" required placeholder="Contoh: PT Sayur Segar">
+            </div>
+            
+            <div class="form-group">
+                <label>Kontak Person</label>
+                <input type="text" id="supplierContact" placeholder="Contoh: Pak Budi">
+            </div>
+            
+            <div class="form-group">
+                <label>Nomor Telepon</label>
+                <input type="tel" id="supplierPhone" placeholder="081234567890">
+            </div>
+            
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="supplierEmail" placeholder="supplier@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label>Alamat</label>
+                <textarea id="supplierAddress" rows="3" placeholder="Alamat lengkap supplier"></textarea>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelSupplier">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+/* Tambahan styling untuk supplier section */
+.supplier-stats {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.supplier-stat {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+    background: linear-gradient(135deg, #E0F2F1, white);
+    border-radius: 5px;
+    color: #00CBA9;
+    font-weight: 600;
+}
+
+.data-table tbody tr:hover {
+    background: linear-gradient(135deg, #F0FFF4, white);
+    transform: translateX(5px);
+}
+
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.data-table tbody tr {
+    animation: fadeInSlide 0.3s ease-out;
+}
+
+/* Modal improvements */
+.modal-content h2 {
+    color: var(--dark-color);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.form-group label span {
+    font-size: 0.9rem;
+}
+
+/* Responsive phone link */
+a[href^="https://wa.me"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+a[href^="https://wa.me"]:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s ease;
+}
+</style>
+
+                <!-- Pembelian Bahan -->
+                <div id="purchasePage" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Riwayat Pembelian Bahan Baku</h2>
+                            <button class="btn btn-primary" id="createPOBtn">+ Buat Purchase Order</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID PO</th>
+                                        <th>Supplier</th>
+                                        <th>Tanggal</th>
+                                        <th>Total</th>
+                                        <th>Status Bayar</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="purchaseOrdersList">
+                                    <tr>
+                                        <td colspan="6" class="text-center">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Laporan -->
+                <div id="reportsPage" class="page-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Laporan Penjualan</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="report-filters">
+                                <div class="form-group">
+                                    <label>Dari Tanggal</label>
+                                    <input type="date" id="reportStartDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>Sampai Tanggal</label>
+                                    <input type="date" id="reportEndDate">
+                                </div>
+                                <button class="btn btn-primary" id="generateReportBtn">Generate Laporan</button>
+                            </div>
+                            <div id="reportResult" style="display: none;">
+                                <canvas id="salesChart"></canvas>
+                                <button class="btn btn-secondary mt-3" id="downloadReportBtn">📥 Download Laporan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Menu -->
+    <div id="menuModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="menuModalTitle">Tambah Menu</h2>
+            <form id="menuForm">
+                <input type="hidden" id="menuId">
+                <div class="form-group">
+                    <label>Nama Menu</label>
+                    <input type="text" id="menuName" required>
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select id="menuCategory" required>
+                        <option value="Paket Nasi Box">Paket Nasi Box</option>
+                        <option value="Tumpeng">Tumpeng</option>
+                        <option value="Snack">Snack</option>
+                        <option value="Paket Rapat">Paket Rapat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Harga</label>
+                    <input type="number" id="menuPrice" required>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea id="menuDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="menuAvailable"> Tersedia
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelMenu">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Purchase Order -->
+    <div id="poModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <h2>Buat Purchase Order Baru</h2>
+            <form id="poForm">
+                <div class="form-group">
+                    <label>Pilih Supplier</label>
+                    <select id="poSupplier" required>
+                        <option value="">-- Pilih Supplier --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <h3>Pilih Bahan Baku</h3>
+                    <div id="poIngredients"></div>
+                </div>
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span>Total Purchase Order:</span>
+                        <span id="poTotal">Rp 0</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelPO">Batal</button>
+                    <button type="submit" class="btn btn-primary">Buat PO</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

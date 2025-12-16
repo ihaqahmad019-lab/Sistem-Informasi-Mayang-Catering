@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - Mayang Catering</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h1>Mayang Catering</h1>
+                <h2>Buat Akun Baru</h2>
+                <p>Daftar untuk mulai memesan</p>
+            </div>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" name="name" required placeholder="Masukkan nama lengkap">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="nama@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="08xxxxxxxxxx">
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Alamat (Opsional)</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Alamat lengkap untuk pengiriman"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Daftar Sebagai</label>
+                    <select id="role" name="role" required>
+                        <option value="customer">Customer (Pemesan)</option>
+                        <option value="supplier">Supplier (Pemasok)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Minimal 6 karakter">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Konfirmasi Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Ulangi password">
+                </div>
+                
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+                <div id="successMessage" class="success-message" style="display: none;"></div>
+                
+                <button type="submit" class="btn btn-primary" id="registerBtn">
+                    <span class="btn-text">Daftar</span>
+                    <span class="btn-loader" style="display: none;">Mendaftar...</span>
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Sudah punya akun? <a href="/login">Login di sini</a></p>
+                <p><a href="/">← Kembali ke Beranda</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inline JavaScript untuk memastikan berfungsi
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerForm = document.getElementById('registerForm');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            const registerBtn = document.getElementById('registerBtn');
+            const passwordInput = document.getElementById('password');
+            
+            console.log('Register form initialized');
+            
+            // Password strength indicator
+            passwordInput.addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+            });
+            
+            // Form submit handler
+            registerForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                console.log('Form submitted');
+                
+                // Hide messages
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'none';
+                
+                // Get form data
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const address = document.getElementById('address').value.trim();
+                const role = document.getElementById('role').value;
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                console.log('Form data:', { name, email, phone, role });
+                
+                // Validation
+                if (!name || !email || !phone || !password || !confirmPassword) {
+                    showError('Semua field harus diisi (kecuali alamat)');
+                    return;
+                }
+                
+                if (!isValidEmail(email)) {
+                    showError('Format email tidak valid. Contoh: nama@email.com');
+                    return;
+                }
+                
+                if (!isValidPhone(phone)) {
+                    showError('Format nomor telepon tidak valid. Contoh: 081234567890');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showError('Password minimal 6 karakter');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showError('Password dan konfirmasi password tidak cocok');
+                    return;
+                }
+                
+                // Show loading
+                setLoadingState(true);
+                
+                try {
+                    console.log('Sending request to /api/register');
+                    
+                    const response = await fetch('/api/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            email: email,
+                            phone: phone,
+                            address: address,
+                            role: role,
+                            password: password
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    console.log('Response:', data);
+                    
+                    if (data.success) {
+                        showSuccess(data.message || 'Registrasi berhasil! Silakan login.');
+                        registerForm.reset();
+                        
+                        // Remove password strength
+                        const strengthBar = document.querySelector('.password-strength');
+                        if (strengthBar) strengthBar.remove();
+                        
+                        // Redirect after 2 seconds
+                        setTimeout(() => {
+                            window.location.href = '/login';
+                        }, 2000);
+                    } else {
+                        showError(data.message || 'Registrasi gagal. Silakan coba lagi.');
+                        setLoadingState(false);
+                    }
+                } catch (error) {
+                    console.error('Registration error:', error);
+                    showError('Terjadi kesalahan koneksi. Pastikan server berjalan.');
+                    setLoadingState(false);
+                }
+            });
+            
+            // Password confirmation matching
+            document.getElementById('confirmPassword').addEventListener('input', function() {
+                const password = document.getElementById('password').value;
+                const confirmPassword = this.value;
+                
+                if (confirmPassword && password !== confirmPassword) {
+                    this.style.borderColor = '#FF6B6B';
+                    this.style.background = 'linear-gradient(135deg, #FFE5E5, white)';
+                } else if (confirmPassword && password === confirmPassword) {
+                    this.style.borderColor = '#00CBA9';
+                    this.style.background = 'linear-gradient(135deg, #E0F2F1, white)';
+                } else {
+                    this.style.borderColor = '#D4F1F4';
+                    this.style.background = 'linear-gradient(135deg, #F0FFF4, white)';
+                }
+            });
+        });
+        
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 5000);
+        }
+        
+        function showSuccess(message) {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function setLoadingState(isLoading) {
+            const registerBtn = document.getElementById('registerBtn');
+            const btnText = registerBtn.querySelector('.btn-text');
+            const btnLoader = registerBtn.querySelector('.btn-loader');
+            
+            if (isLoading) {
+                registerBtn.disabled = true;
+                registerBtn.classList.add('loading');
+                btnText.style.display = 'none';
+                btnLoader.style.display = 'inline-block';
+            } else {
+                registerBtn.disabled = false;
+                registerBtn.classList.remove('loading');
+                btnText.style.display = 'inline-block';
+                btnLoader.style.display = 'none';
+            }
+        }
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function isValidPhone(phone) {
+            const phoneRegex = /^(08|\+628|628)[0-9]{8,11}$/;
+            return phoneRegex.test(phone.replace(/\s/g, '').replace(/-/g, ''));
+        }
+        
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            
+            if (password.length >= 6) strength += 1;
+            if (password.length >= 10) strength += 1;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength += 1;
+            if (/\d/.test(password)) strength += 1;
+            if (/[^a-zA-Z\d]/.test(password)) strength += 1;
+            
+            const passwordInput = document.getElementById('password');
+            const parent = passwordInput.parentElement;
+            
+            let strengthBar = parent.querySelector('.password-strength');
+            if (!strengthBar) {
+                strengthBar = document.createElement('div');
+                strengthBar.className = 'password-strength';
+                strengthBar.innerHTML = '<div class="password-strength-bar"></div>';
+                parent.appendChild(strengthBar);
+            }
+            
+            const bar = strengthBar.querySelector('.password-strength-bar');
+            
+            if (password.length === 0) {
+                bar.className = 'password-strength-bar';
+                return;
+            }
+            
+            if (strength <= 2) {
+                bar.className = 'password-strength-bar weak';
+            } else if (strength <= 3) {
+                bar.className = 'password-strength-bar medium';
+            } else {
+                bar.className = 'password-strength-bar strong';
+            }
+        }
+    </script>
+</body>
+</html>
